@@ -2,94 +2,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prashant Shrestha | Business Analytics</title>
-  <meta name="description" content="Portfolio of Prashant Shrestha, Business Analytics graduate and data analyst.">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f8fafc;
-      color: #172033;
-      line-height: 1.7;
-    }
-    header {
-      padding: 70px 20px;
-      background: #172554;
-      color: white;
-      text-align: center;
-    }
-    header h1 { font-size: 42px; margin-bottom: 8px; }
-    header p { color: #dbeafe; }
-    main { max-width: 850px; margin: auto; padding: 35px 20px; }
-    section { margin-bottom: 35px; }
-    h2 { color: #1e40af; }
-    a { color: #2563eb; text-decoration: none; }
-    .project {
-      background: white;
-      padding: 18px;
-      border-radius: 10px;
-      margin: 14px 0;
-      border: 1px solid #e2e8f0;
-    }
-    footer { text-align: center; padding: 25px; color: #64748b; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prashant Shrestha — Business Analytics</title>
+<meta name="description" content="Personal portfolio of Prashant Shrestha, Business Analytics graduate.">
+
+<style>
+:root {
+  --bg: #090909;
+  --surface: #111111;
+  --text: #eeeeee;
+  --muted: #888888;
+  --border: #252525;
+  --accent: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(100% - 48px, 1000px);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  color: var(--muted);
+  transition: color .2s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  padding: 90px 0;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #aaaaaa;
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 105px);
+  line-height: .98;
+  letter-spacing: -7px;
+  font-weight: 600;
+}
+
+.hero h1 span {
+  color: #555555;
+}
+
+.hero-description {
+  max-width: 550px;
+  margin-top: 35px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 45px;
+}
+
+.hero-bottom a {
+  font-size: 13px;
+  border-bottom: 1px solid #777;
+  padding-bottom: 5px;
+}
+
+.location {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 45px;
+}
+
+.section-number {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-size: 30px;
+  letter-spacing: -1.2px;
+  font-weight: 500;
+}
+
+.about-content {
+  max-width: 690px;
+  font-size: 17px;
+  color: #999999;
+  line-height: 1.9;
+}
+
+/* SKILLS */
+
+.skills-group {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 30px;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+}
+
+.skills-group h3 {
+  font-size: 13px;
+  color: #eeeeee;
+  font-weight: 500;
+}
+
+.skills-group p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* PROJECTS */
+
+.project {
+  display: grid;
+  grid-template-columns: 55px 1fr 30px;
+  gap: 25px;
+  align-items: start;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  transition: padding .25s;
+}
+
+.project:hover {
+  padding-left: 10px;
+}
+
+.project-index {
+  font-size: 12px;
+  color: #666;
+}
+
+.project h3 {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 9px;
+}
+
+.project p {
+  max-width: 600px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.project-type {
+  display: block;
+  font-size: 10px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 14px;
+}
+
+.project-arrow {
+  color: #777;
+  font-size: 19px;
+}
+
+/* EDUCATION */
+
+.education-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  gap: 20px;
+}
+
+.education-item h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.education-item p,
+.education-item span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact-section {
+  padding: 110px 0;
+}
+
+.contact-section h2 {
+  font-size: clamp(40px, 7vw, 75px);
+  letter-spacing: -4px;
+  margin: 20px 0;
+}
+
+.contact-section p {
+  color: var(--muted);
+  max-width: 480px;
+  font-size: 14px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.contact-links a {
+  font-size: 13px;
+  border-bottom: 1px solid #666;
+  padding-bottom: 6px;
+}
+
+.contact-links a:hover {
+  color: #999;
+}
+
+footer {
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 490px;
+  }
+
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+
+  .hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .skills-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .project {
+    grid-template-columns: 30px 1fr 15px;
+    gap: 12px;
+  }
+
+  .education-item {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  footer {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Prashant Shrestha</h1>
-    <p>Business Analytics | Financial Data Analysis | Business Intelligence</p>
-    <p>Turning data into meaningful business insights.</p>
+
+<nav>
+  <div class="container nav">
+    <a href="#" class="logo">PS.</a>
+
+    <div class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#projects">WORK</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="availability">
+      <span class="dot"></span>
+      BASED IN FINLAND
+    </div>
+
+    <h1>Prashant<br><span>Shrestha.</span></h1>
+
+    <p class="hero-description">
+      Business Analytics graduate exploring the intersection
+      of financial data, applied machine learning, and
+      intelligent decision-making.
+    </p>
+
+    <div class="hero-bottom">
+      <a href="#projects">EXPLORE MY WORK ↘</a>
+      <span class="location">Lahti, Finland · 2026</span>
+    </div>
+
   </header>
 
-  <main>
-    <section>
-      <h2>About Me</h2>
-      <p>
-        I am a Business Analytics graduate from LUT University, Finland,
-        interested in data analytics, financial analysis, predictive
-        modelling, and business intelligence.
-      </p>
-    </section>
+  <!-- ABOUT -->
 
-    <section>
-      <h2>Skills</h2>
-      <p>
-        Python · SQL · R · Excel · Power BI · Tableau · Machine Learning
-        · Statistical Analysis · Financial Data Analysis
-      </p>
-    </section>
+  <section id="about">
 
-    <section>
-      <h2>Projects</h2>
-      <div class="project">
+    <div class="section-heading">
+      <h2>About</h2>
+      <span class="section-number">01 / INTRODUCTION</span>
+    </div>
+
+    <p class="about-content">
+      I hold an MSc in Business Analytics from LUT University,
+      Finland. My interests focus on using data-driven methods
+      to understand complex business and financial problems.
+
+      <br><br>
+
+      My experience includes predictive modelling, statistical
+      analysis, financial text analysis, and machine learning.
+      I am particularly interested in how analytical methods
+      can support better business decisions.
+    </p>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <div class="section-heading">
+      <h2>Capabilities</h2>
+      <span class="section-number">02 / EXPERTISE</span>
+    </div>
+
+    <div class="skills-group">
+      <h3>Programming</h3>
+      <p>Python · SQL · R · MATLAB</p>
+    </div>
+
+    <div class="skills-group">
+      <h3>Analytics</h3>
+      <p>Statistical Analysis · Predictive Modelling · Machine Learning · Econometrics</p>
+    </div>
+
+    <div class="skills-group">
+      <h3>Business</h3>
+      <p>Financial Analysis · Business Intelligence · Reporting · Forecasting</p>
+    </div>
+
+    <div class="skills-group">
+      <h3>Tools</h3>
+      <p>Power BI · Tableau · Excel · Databricks · Streamlit</p>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <div class="section-heading">
+      <h2>Selected Work</h2>
+      <span class="section-number">03 / PROJECTS</span>
+    </div>
+
+    <div class="project">
+      <span class="project-index">01</span>
+      <div>
         <h3>Credit Risk Prediction</h3>
-        <p>Machine-learning application using XGBoost to analyse credit risk and evaluate classification thresholds.</p>
+        <p>
+          Developed a machine-learning application using XGBoost
+          to analyse credit risk, evaluate classification
+          performance, and explore decision thresholds.
+        </p>
+        <span class="project-type">Machine Learning · Credit Analytics</span>
       </div>
-      <div class="project">
+      <span class="project-arrow">↗</span>
+    </div>
+
+    <div class="project">
+      <span class="project-index">02</span>
+      <div>
         <h3>Fraud Detection</h3>
-        <p>Predictive modelling project focused on identifying fraudulent transactions and evaluating business-relevant performance metrics.</p>
+        <p>
+          Developed a predictive modelling workflow for
+          identifying fraudulent transactions, focusing on
+          imbalanced classification and business-relevant
+          performance metrics.
+        </p>
+        <span class="project-type">Predictive Analytics · Python</span>
       </div>
-      <div class="project">
+      <span class="project-arrow">↗</span>
+    </div>
+
+    <div class="project">
+      <span class="project-index">03</span>
+      <div>
         <h3>Financial Text Analysis</h3>
-        <p>Research project combining financial text, sentiment analysis, topic modelling, and machine learning for stock-market direction prediction.</p>
+        <p>
+          Master's thesis investigating stock-market direction
+          prediction through financial text, sentiment analysis,
+          topic modelling, econometric methods, and machine learning.
+        </p>
+        <span class="project-type">Research · Financial NLP · Master's Thesis</span>
       </div>
-    </section>
+      <span class="project-arrow">↗</span>
+    </div>
 
-    <section>
-      <h2>Contact</h2>
-      <p>
-        <a href="https://www.linkedin.com/in/shrestha-prashant/">LinkedIn</a>
-        ·
-        <a href="https://github.com/Percy5598">GitHub</a>
-      </p>
-    </section>
-  </main>
+  </section>
 
-  <footer>
-    © 2026 Prashant Shrestha
-  </footer>
+  <!-- EDUCATION -->
+
+  <section>
+
+    <div class="section-heading">
+      <h2>Education</h2>
+      <span class="section-number">04 / ACADEMIC</span>
+    </div>
+
+    <div class="education-item">
+      <div>
+        <h3>MSc Business Analytics</h3>
+        <p>LUT University · Finland</p>
+      </div>
+      <span>GPA 4.40 / 5.00</span>
+    </div>
+
+    <div class="education-item">
+      <div>
+        <h3>Bachelor of Business Administration</h3>
+        <p>International Business</p>
+      </div>
+      <span>GPA 4.32 / 5.00</span>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="contact-section">
+
+    <span class="section-number">05 / GET IN TOUCH</span>
+
+    <h2>Let's connect.</h2>
+
+    <p>
+      Open to conversations about business analytics,
+      applied machine learning, financial data, and
+      research opportunities.
+    </p>
+
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/shrestha-prashant/"
+         target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+
+      <a href="https://github.com/Percy5598"
+         target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+
+      <a href="mailto:your-email@example.com">EMAIL ↗</a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="container">
+  <span>© 2026 Prashant Shrestha</span>
+  <span>DESIGNED WITH SIMPLICITY.</span>
+</footer>
+
 </body>
 </html>
+
