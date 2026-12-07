@@ -367,3 +367,26 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+// ---------------------------------
+// 7. CONTACT AND BACK TO TOP
+// ---------------------------------
+
+document.querySelectorAll('a[href="#contact"], a[href="#top"]').forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    const targetId = link.getAttribute("href");
+    const target = document.querySelector(targetId);
+
+    if (target) {
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+  });
+
+});
