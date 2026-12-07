@@ -185,4 +185,113 @@ document.addEventListener("DOMContentLoaded", () => {
     yearElement.textContent = new Date().getFullYear();
   }
 
+// ---------------------------------
+// 6. AI PORTFOLIO CHATBOT
+// ---------------------------------
+
+const chatToggle = document.getElementById("chat-toggle");
+const chatWindow = document.getElementById("chat-window");
+const chatClose = document.getElementById("chat-close");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const chatMessages = document.getElementById("chat-messages");
+const chatSend = document.getElementById("chat-send");
+
+// Replace this with your actual Cloudflare Worker URL.
+const CHAT_API_URL =
+  "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+
+const conversation = [];
+
+if (chatToggle && chatWindow && chatForm) {
+
+  chatToggle.addEventListener("click", () => {
+    chatWindow.classList.toggle("open");
+    chatInput.focus();
+  });
+
+  chatClose.addEventListener("click", () => {
+    chatWindow.classList.remove("open");
+  });
+
+  function addChatMessage(text, sender) {
+    const message = document.createElement("div");
+
+    message.className =
+      `chat-message ${sender}-message`;
+
+    // Use textContent, not innerHTML, for user/AI text.
+    message.textContent = text;
+
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
+  }
+
+  chatForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const question = chatInput.value.trim();
+
+    if (!question || chatSend.disabled) return;
+
+    addChatMessage(question, "user");
+
+    conversation.push({
+      role: "user",
+      content: question
+    });
+
+    chatInput.value = "";
+    chatSend.disabled = true;
+
+    const loadingMessage =
+      addChatMessage("Thinking...", "bot");
+
+    try {
+
+      const response = await fetch(CHAT_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: conversation
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.reply) {
+        throw new Error(data.error || "Chatbot request failed.");
+      }
+
+      loadingMessage.textContent = data.reply;
+
+      conversation.push({
+        role: "assistant",
+        content: data.reply
+      });
+
+    } catch (error) {
+
+      loadingMessage.textContent =
+        "Sorry, I couldn't connect to the assistant. Please try again.";
+
+      conversation.pop();
+
+      console.error("Chatbot error:", error);
+
+    } finally {
+
+      chatSend.disabled = false;
+      chatInput.focus();
+
+    }
+
+  });
+
+}
 });
