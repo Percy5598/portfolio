@@ -12,24 +12,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.querySelector(".theme-toggle");
   const themeIcon = document.querySelector(".theme-icon");
 
-  // Check whether the user previously selected a theme
-  const savedTheme = localStorage.getItem("portfolio-theme");
+  let savedTheme = "light";
 
-  // Use saved theme, or light mode by default
-  const initialTheme = savedTheme || "light";
+  try {
+    savedTheme = localStorage.getItem("portfolio-theme") || "light";
+  } catch (error) {
+    console.warn("Local storage unavailable:", error);
+  }
+
+  const initialTheme = savedTheme;
 
   document.documentElement.setAttribute("data-theme", initialTheme);
 
-  // Update the theme button icon
   function updateThemeIcon(theme) {
     if (!themeIcon) return;
-
     themeIcon.textContent = theme === "dark" ? "☀" : "☾";
   }
 
   updateThemeIcon(initialTheme);
 
-  // Change theme when button is clicked
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
 
@@ -39,12 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const newTheme =
         currentTheme === "dark" ? "light" : "dark";
 
-      document.documentElement.setAttribute(
-        "data-theme",
-        newTheme
-      );
+      document.documentElement.setAttribute("data-theme", newTheme);
 
-      localStorage.setItem("portfolio-theme", newTheme);
+      try {
+        localStorage.setItem("portfolio-theme", newTheme);
+      } catch (error) {
+        console.warn("Could not save theme:", error);
+      }
 
       updateThemeIcon(newTheme);
     });
@@ -52,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // ---------------------------------
-  // 2. MOBILE NAVIGATION MENU
+  // 2. MOBILE NAVIGATION
   // ---------------------------------
 
   const menuToggle = document.querySelector(".menu-toggle");
@@ -64,11 +66,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const isOpen = navLinks.classList.toggle("open");
 
-      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
 
     });
 
-    // Close menu after clicking a navigation link
     navLinks.querySelectorAll("a").forEach(link => {
 
       link.addEventListener("click", () => {
@@ -90,7 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const revealElements = document.querySelectorAll(".reveal");
 
-  // Check browser support
   if ("IntersectionObserver" in window) {
 
     const revealObserver = new IntersectionObserver(
@@ -102,7 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             entry.target.classList.add("is-visible");
 
-            // Stop observing once the animation has happened
             observer.unobserve(entry.target);
 
           }
@@ -110,9 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
       },
-      {
-        threshold: 0.12
-      }
+      { threshold: 0.12 }
     );
 
     revealElements.forEach(element => {
@@ -121,7 +118,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   } else {
 
-    // Fallback for older browsers
     revealElements.forEach(element => {
       element.classList.add("is-visible");
     });
@@ -134,26 +130,26 @@ document.addEventListener("DOMContentLoaded", () => {
   // ---------------------------------
 
   const sections = document.querySelectorAll("main section[id]");
-  const navigationItems = document.querySelectorAll(".nav-links a[href^='#']");
+
+  const navigationItems =
+    document.querySelectorAll(".nav-links a[href^='#']");
 
   if ("IntersectionObserver" in window) {
 
     const sectionObserver = new IntersectionObserver(
-      (entries) => {
+      entries => {
 
         entries.forEach(entry => {
 
           if (entry.isIntersecting) {
 
-            const currentId = entry.target.getAttribute("id");
+            const currentId = entry.target.id;
 
             navigationItems.forEach(link => {
 
-              const linkTarget = link.getAttribute("href");
-
               link.classList.toggle(
                 "active",
-                linkTarget === `#${currentId}`
+                link.getAttribute("href") === `#${currentId}`
               );
 
             });
@@ -163,9 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
       },
-      {
-        rootMargin: "-30% 0px -60% 0px"
-      }
+      { rootMargin: "-30% 0px -60% 0px" }
     );
 
     sections.forEach(section => {
@@ -185,113 +179,191 @@ document.addEventListener("DOMContentLoaded", () => {
     yearElement.textContent = new Date().getFullYear();
   }
 
-// ---------------------------------
-// 6. AI PORTFOLIO CHATBOT
-// ---------------------------------
 
-const chatToggle = document.getElementById("chat-toggle");
-const chatWindow = document.getElementById("chat-window");
-const chatClose = document.getElementById("chat-close");
-const chatForm = document.getElementById("chat-form");
-const chatInput = document.getElementById("chat-input");
-const chatMessages = document.getElementById("chat-messages");
-const chatSend = document.getElementById("chat-send");
+  // ---------------------------------
+  // 6. AI PORTFOLIO CHATBOT
+  // ---------------------------------
 
-// Replace this with your actual Cloudflare Worker URL.
-const CHAT_API_URL =
-  "https://prashant-portfolio-chatbot.percy-shrestha-1998.workers.dev";
+  const chatToggle = document.getElementById("chat-toggle");
+  const chatWindow = document.getElementById("chat-window");
+  const chatClose = document.getElementById("chat-close");
+  const chatForm = document.getElementById("chat-form");
+  const chatInput = document.getElementById("chat-input");
+  const chatMessages = document.getElementById("chat-messages");
+  const chatSend = document.getElementById("chat-send");
 
-const conversation = [];
+  // Cloudflare Worker URL
+  const CHAT_API_URL =
+    "https://prashant-portfolio-chatbot.percy-shrestha-1998.workers.dev";
 
-if (chatToggle && chatWindow && chatForm) {
+  // Keep conversation history
+  const conversation = [];
 
-  chatToggle.addEventListener("click", () => {
-    chatWindow.classList.toggle("open");
-    chatInput.focus();
-  });
+  // Check all required chatbot elements
+  if (
+    chatToggle &&
+    chatWindow &&
+    chatClose &&
+    chatForm &&
+    chatInput &&
+    chatMessages &&
+    chatSend
+  ) {
 
-  chatClose.addEventListener("click", () => {
-    chatWindow.classList.remove("open");
-  });
+    // Open chatbot
+    chatToggle.addEventListener("click", () => {
 
-  function addChatMessage(text, sender) {
-    const message = document.createElement("div");
+      chatWindow.classList.toggle("open");
 
-    message.className =
-      `chat-message ${sender}-message`;
-
-    // Use textContent, not innerHTML, for user/AI text.
-    message.textContent = text;
-
-    chatMessages.appendChild(message);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    return message;
-  }
-
-  chatForm.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    const question = chatInput.value.trim();
-
-    if (!question || chatSend.disabled) return;
-
-    addChatMessage(question, "user");
-
-    conversation.push({
-      role: "user",
-      content: question
-    });
-
-    chatInput.value = "";
-    chatSend.disabled = true;
-
-    const loadingMessage =
-      addChatMessage("Thinking...", "bot");
-
-    try {
-
-      const response = await fetch(CHAT_API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          messages: conversation
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.reply) {
-        throw new Error(data.error || "Chatbot request failed.");
+      if (chatWindow.classList.contains("open")) {
+        chatInput.focus();
       }
 
-      loadingMessage.textContent = data.reply;
+    });
 
-      conversation.push({
-        role: "assistant",
-        content: data.reply
-      });
+    // Close chatbot
+    chatClose.addEventListener("click", () => {
+      chatWindow.classList.remove("open");
+    });
 
-    } catch (error) {
 
-      loadingMessage.textContent =
-        "Sorry, I couldn't connect to the assistant. Please try again.";
+    // Add a message to the chat window
+    function addChatMessage(text, sender) {
 
-      conversation.pop();
+      const message = document.createElement("div");
 
-      console.error("Chatbot error:", error);
+      message.className = `chat-message ${sender}-message`;
 
-    } finally {
+      message.textContent = text;
 
-      chatSend.disabled = false;
-      chatInput.focus();
+      chatMessages.appendChild(message);
 
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      return message;
     }
 
-  });
 
-}
+    // Send message to Cloudflare Worker
+    chatForm.addEventListener("submit", async event => {
+
+      event.preventDefault();
+
+      const question = chatInput.value.trim();
+
+      if (!question || chatSend.disabled) {
+        return;
+      }
+
+      // Display user message
+      addChatMessage(question, "user");
+
+      conversation.push({
+        role: "user",
+        content: question
+      });
+
+      // Limit conversation history
+      while (conversation.length > 10) {
+        conversation.shift();
+      }
+
+      chatInput.value = "";
+
+      chatSend.disabled = true;
+
+      const loadingMessage = addChatMessage(
+        "Thinking...",
+        "bot"
+      );
+
+      try {
+
+        // Send POST request to Cloudflare Worker
+        const response = await fetch(CHAT_API_URL, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            messages: conversation
+          })
+
+        });
+
+        // Read response safely
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+
+          data = JSON.parse(responseText);
+
+        } catch {
+
+          throw new Error(
+            `Invalid server response (HTTP ${response.status}).`
+          );
+
+        }
+
+        // Check server response
+        if (!response.ok) {
+
+          throw new Error(
+            data.error || `Server error: ${response.status}`
+          );
+
+        }
+
+        if (!data.reply || typeof data.reply !== "string") {
+
+          throw new Error(
+            "The server did not return a valid AI response."
+          );
+
+        }
+
+        // Display AI response
+        loadingMessage.textContent = data.reply;
+
+        conversation.push({
+          role: "assistant",
+          content: data.reply
+        });
+
+      } catch (error) {
+
+        console.error("Chatbot error:", error);
+
+        loadingMessage.textContent =
+          `Sorry, something went wrong: ${error.message}`;
+
+        // Remove failed user message from history
+        conversation.pop();
+
+      } finally {
+
+        chatSend.disabled = false;
+
+        chatInput.focus();
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      }
+
+    });
+
+  } else {
+
+    console.warn(
+      "Chatbot not initialized. Check the chatbot HTML element IDs."
+    );
+
+  }
+
 });
