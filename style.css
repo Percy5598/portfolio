@@ -1053,5 +1053,16 @@ h3 {
   color: var(--muted);
   padding: 7px;
 }
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
+#contact,
+#top {
+    scroll-margin-top: 90px;
+}
+body {
+    word-spacing: 2px;
+}
 
