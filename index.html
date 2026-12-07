@@ -659,6 +659,54 @@
         </div>
 
     </footer>
+    
+<!-- CHATBOT BUTTON -->
+<button id="chat-toggle" class="chat-toggle"
+        aria-label="Open portfolio assistant">
+  💬
+</button>
 
+<!-- CHATBOT WINDOW -->
+<div id="chat-window" class="chat-window">
+
+  <div class="chat-header">
+    <div>
+      <strong>Portfolio Assistant</strong>
+      <small>Ask me about Prashant</small>
+    </div>
+
+    <button id="chat-close" aria-label="Close chatbot">
+      ×
+    </button>
+  </div>
+
+  <div id="chat-messages" class="chat-messages">
+    <div class="chat-message bot-message">
+      Hi! I'm Prashant's portfolio assistant.
+      Ask me about his education, projects, skills
+      or research interests.
+    </div>
+  </div>
+
+  <form id="chat-form" class="chat-form">
+    <input
+      id="chat-input"
+      type="text"
+      placeholder="Ask a question..."
+      maxlength="1000"
+      autocomplete="off"
+      required
+    />
+
+    <button type="submit" id="chat-send">
+      Send
+    </button>
+  </form>
+
+  <div class="chat-disclaimer">
+    AI-generated responses. Information may be incomplete.
+  </div>
+
+</div>
 </body>
 </html>
