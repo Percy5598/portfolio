@@ -199,7 +199,7 @@ const chatSend = document.getElementById("chat-send");
 
 // Replace this with your actual Cloudflare Worker URL.
 const CHAT_API_URL =
-  "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
+  "https://prashant-portfolio-chatbot.percy-shrestha-1998.workers.dev";
 
 const conversation = [];
 
