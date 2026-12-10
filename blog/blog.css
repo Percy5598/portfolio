@@ -1,22 +1,60 @@
 
-.blog-hero {
-  min-height: 60vh;
+/*
+  Blog page styling.
+  The main portfolio stylesheet controls:
+  - Fonts
+  - Colours
+  - Navigation
+  - Buttons
+  - Footer
+  - Light/dark theme
+*/
+
+/* Main blog section */
+
+.blog-section {
+  min-height: 70vh;
   display: flex;
   align-items: center;
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 
-.blog-intro {
+/* Content width */
+
+.blog-content {
+  max-width: 760px;
+}
+
+/* Main heading */
+
+.blog-content h1 {
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+/* Heading accent */
+
+.blog-period {
+  color: var(--accent);
+}
+
+/* Description */
+
+.blog-description {
   max-width: 650px;
-  margin-top: 20px;
+  font-size: 1.05rem;
   line-height: 1.8;
   color: var(--text-secondary);
 }
+
+/* Work in progress status */
 
 .blog-status {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 35px;
+  margin-top: 32px;
   padding: 12px 18px;
   border: 1px solid var(--border-color);
   border-radius: 30px;
@@ -24,9 +62,35 @@
   font-size: 0.9rem;
 }
 
+/* Status indicator */
+
 .status-dot {
   width: 9px;
   height: 9px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--accent);
+}
+
+/* Back button */
+
+.blog-button {
+  display: table;
+  margin-top: 32px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+  .blog-section {
+    min-height: 65vh;
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .blog-description {
+    font-size: 1rem;
+  }
+
 }
