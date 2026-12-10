@@ -1,16 +1,32 @@
 
-.blog-empty {
-  max-width: 700px;
-  padding-top: 70px;
-  padding-bottom: 100px;
+.blog-hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
 }
 
-.blog-empty h2 {
-  margin: 16px 0;
-}
-
-.blog-empty p {
-  color: var(--text-secondary);
+.blog-intro {
+  max-width: 650px;
+  margin-top: 20px;
   line-height: 1.8;
-  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.blog-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 12px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
 }
