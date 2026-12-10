@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Blog | Prashant Shrestha</title>
+
+  <meta name="description"
+    content="Articles and research notes on data science, financial analytics, machine learning and AI.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+
+      <a href="../index.html" class="brand">
+        PS<span>.</span>
+      </a>
+
+      <nav class="blog-nav">
+        <a href="../index.html">Portfolio</a>
+        <a href="index.html" class="active">Blog</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="blog-hero">
+      <div class="container">
+
+        <span class="section-eyebrow">THOUGHTS & INSIGHTS</span>
+
+        <h1>Notes on Data,<br><span>Technology & Decisions.</span></h1>
+
+        <p>
+          I write about data science, financial analytics,
+          machine learning, NLP and AI-assisted decision-making.
+        </p>
+
+      </div>
+    </section>
+
+
+    <section class="blog-content">
+      <div class="container">
+
+        <div class="blog-heading">
+          <h2>Latest Articles</h2>
+          <span>Experiments, ideas and practical lessons</span>
+        </div>
+
+
+        <div class="article-list">
+
+          <article class="article-card">
+
+            <div class="article-category">MACHINE LEARNING</div>
+
+            <h2>
+              <a href="fraud-detection.html">
+                Why Accuracy Is Misleading in Fraud Detection
+              </a>
+            </h2>
+
+            <p>
+              Understanding class imbalance, precision, recall
+              and the importance of choosing the right evaluation metrics.
+            </p>
+
+            <div class="article-footer">
+              <span>Machine Learning</span>
+              <a href="fraud-detection.html">Read article →</a>
+            </div>
+
+          </article>
+
+
+          <article class="article-card">
+
+            <div class="article-category">FINANCIAL NLP</div>
+
+            <h2>
+              <a href="financial-nlp.html">
+                Using Financial Sentiment for Stock Prediction
+              </a>
+            </h2>
+
+            <p>
+              Exploring how financial text, sentiment analysis
+              and topic modelling can contribute to market prediction.
+            </p>
+
+            <div class="article-footer">
+              <span>Financial Analytics</span>
+              <a href="financial-nlp.html">Read article →</a>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="current-year"></span> Prashant Shrestha</span>
+      <a href="../index.html">Back to portfolio ↑</a>
+    </div>
+  </footer>
+
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
