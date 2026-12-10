@@ -1,19 +1,98 @@
 
-<section class="section blog-hero">
-  <div class="container">
-    <p class="eyebrow">WRITING & INSIGHTS</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <h1>Blog</h1>
+  <title>Blog | Prashant Shrestha</title>
+  <meta name="description" content="Thoughts and insights on data science, machine learning and business analytics.">
 
-    <p class="blog-intro">
-      A space for sharing ideas, experiments and lessons
-      from data science, machine learning and business analytics.
-    </p>
+  <!-- Main portfolio stylesheet -->
+  <link rel="stylesheet" href="../style.css">
 
-    <div class="blog-status">
-      <span class="status-dot"></span>
-      Blog is a work in progress.
+  <!-- Blog-specific stylesheet -->
+  <link rel="stylesheet" href="blog.css">
+
+  <!-- Main portfolio JavaScript -->
+  <script src="../script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav">
+
+      <a href="../index.html" class="brand">
+        Prashant<span>.</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="index.html" class="active">Blog</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon">☾</span>
+      </button>
+
+      <button class="menu-toggle"
+              aria-label="Toggle navigation"
+              aria-expanded="false">
+        ☰
+      </button>
+
     </div>
+  </header>
 
-  </div>
-</section>
+  <main>
+
+    <!-- Blog introduction -->
+    <section class="section blog-section">
+      <div class="container">
+
+        <div class="blog-content reveal">
+
+          <p class="eyebrow">WRITING & INSIGHTS</p>
+
+          <h1>Blog<span class="blog-period">.</span></h1>
+
+          <p class="blog-description">
+            A space for sharing ideas, experiments and lessons
+            from data science, machine learning, financial
+            analytics and business decision-making.
+          </p>
+
+          <div class="blog-status">
+            <span class="status-dot"></span>
+            <span>Blog is a work in progress.</span>
+          </div>
+
+          <a href="../index.html" class="btn btn-primary blog-button">
+            Back to Home
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        © <span id="current-year"></span> Prashant Shrestha.
+        All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
