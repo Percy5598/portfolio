@@ -1,116 +1,107 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Blog | Prashant Shrestha</title>
+  <meta name="description" content="Articles on data science, business analytics, machine learning and financial NLP.">
 
-  <meta name="description"
-    content="Articles and research notes on data science, financial analytics, machine learning and AI.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-
+  <!-- Reuse the main portfolio styles -->
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="blog.css">
+
+  <!-- Reuse the main portfolio JavaScript -->
+  <script src="../script.js" defer></script>
 </head>
 
 <body>
 
+  <!-- Navigation -->
   <header class="site-header">
     <div class="container nav">
+      <a href="../index.html" class="brand">Prashant<span>.</span></a>
 
-      <a href="../index.html" class="brand">
-        PS<span>.</span>
-      </a>
-
-      <nav class="blog-nav">
-        <a href="../index.html">Portfolio</a>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Projects</a>
         <a href="index.html" class="active">Blog</a>
         <a href="../index.html#contact">Contact</a>
       </nav>
 
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon">☾</span>
+      </button>
+
+      <button class="menu-toggle" aria-label="Toggle menu"
+              aria-expanded="false">
+        ☰
+      </button>
     </div>
   </header>
 
-
   <main>
 
-    <section class="blog-hero">
+    <!-- Blog introduction -->
+    <section class="section blog-hero">
       <div class="container">
+        <p class="eyebrow">THOUGHTS & INSIGHTS</p>
 
-        <span class="section-eyebrow">THOUGHTS & INSIGHTS</span>
+        <h1>My Blog</h1>
 
-        <h1>Notes on Data,<br><span>Technology & Decisions.</span></h1>
-
-        <p>
-          I write about data science, financial analytics,
-          machine learning, NLP and AI-assisted decision-making.
+        <p class="blog-intro">
+          Writing about data science, machine learning,
+          financial analytics and the practical lessons
+          I learn through projects and research.
         </p>
-
       </div>
     </section>
 
-
-    <section class="blog-content">
+    <!-- Articles -->
+    <section class="section">
       <div class="container">
 
-        <div class="blog-heading">
-          <h2>Latest Articles</h2>
-          <span>Experiments, ideas and practical lessons</span>
+        <div class="section-heading">
+          <p class="eyebrow">LATEST ARTICLES</p>
+          <h2>Explore my writing</h2>
         </div>
 
+        <div class="blog-list">
 
-        <div class="article-list">
-
-          <article class="article-card">
-
-            <div class="article-category">MACHINE LEARNING</div>
-
-            <h2>
-              <a href="fraud-detection.html">
-                Why Accuracy Is Misleading in Fraud Detection
+          <article class="blog-card">
+            <p class="blog-category">MACHINE LEARNING</p>
+            <h3>
+              <a href="credit-card-fraud-detection.html">
+                Understanding Credit Card Fraud Detection
               </a>
-            </h2>
-
+            </h3>
             <p>
-              Understanding class imbalance, precision, recall
-              and the importance of choosing the right evaluation metrics.
+              Exploring imbalanced classification,
+              LightGBM, PR-AUC and business-focused
+              model evaluation.
             </p>
-
-            <div class="article-footer">
-              <span>Machine Learning</span>
-              <a href="fraud-detection.html">Read article →</a>
-            </div>
-
+            <a class="blog-read-more"
+               href="credit-card-fraud-detection.html">
+              Read article →
+            </a>
           </article>
 
-
-          <article class="article-card">
-
-            <div class="article-category">FINANCIAL NLP</div>
-
-            <h2>
+          <article class="blog-card">
+            <p class="blog-category">FINANCIAL NLP</p>
+            <h3>
               <a href="financial-nlp.html">
-                Using Financial Sentiment for Stock Prediction
+                Applying NLP to Financial Text Analysis
               </a>
-            </h2>
-
+            </h3>
             <p>
-              Exploring how financial text, sentiment analysis
-              and topic modelling can contribute to market prediction.
+              Exploring sentiment analysis, topic modelling
+              and machine learning in financial data.
             </p>
-
-            <div class="article-footer">
-              <span>Financial Analytics</span>
-              <a href="financial-nlp.html">Read article →</a>
-            </div>
-
+            <a class="blog-read-more" href="financial-nlp.html">
+              Read article →
+            </a>
           </article>
 
         </div>
@@ -120,19 +111,11 @@
 
   </main>
 
-
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>© <span id="current-year"></span> Prashant Shrestha</span>
-      <a href="../index.html">Back to portfolio ↑</a>
+    <div class="container">
+      <p>© <span id="current-year"></span> Prashant Shrestha</p>
     </div>
   </footer>
-
-
-  <script>
-    document.getElementById("current-year").textContent =
-      new Date().getFullYear();
-  </script>
 
 </body>
 </html>
