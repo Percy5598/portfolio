@@ -9,7 +9,7 @@ MSc Business Analytics graduate from LUT University, Finland, interested in appl
 
 ## Technologies
 - **Programming:** Python, R, SQL, MATLAB
-- **Data Analysis:** Pandas, NumPy, Excel
+- **Data Analysis:** Pandas, NumPy, Excel, SPSS
 - **Machine Learning:** Scikit-learn, XGBoost, PyTorch
 - **Visualization:** Matplotlib, Seaborn, Power BI, Tableau
 - **Tools:** Git, GitHub, Streamlit
